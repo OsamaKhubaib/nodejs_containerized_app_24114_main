@@ -1,0 +1,18 @@
+# Development override: mounts local code into the container and runs the dev script
+# Docker Compose automatically picks up this file when you run `docker-compose up`.
+version: '3.8'
+services:
+  app:
+    # This Mount the project root into the container so code changes appear immediately
+    volumes:
+      - ./:/usr/src/app
+      # Keep container-installed node_modules (prevents host/Windows node_modules conflicts)
+      - /usr/src/app/node_modules
+    environment:
+      - NODE_ENV=development
+    # Runs the dev script (should run nodemon). Add a "dev" script to package.json.
+    command: npm run dev
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
